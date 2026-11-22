@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="CollabMatch logo">
+  <g fill="none" stroke-width="12">
+    <circle cx="38" cy="50" r="24" stroke="#7C5CFF"/>
+    <circle cx="62" cy="50" r="24" stroke="#FF4F9A"/>
+    <path d="M46.2 27.4A24 24 0 0 1 58.8 38" stroke="#7C5CFF"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Add your business · CollabMatch{% endblock %}
+{% block content %}
+<h1 class="page-title">Add your business</h1>
+<p class="page-sub">Takes a minute. Student clubs near you will start seeing your card right away.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post">
+  <div class="field"><label for="name">Business name</label><input id="name" name="name" maxlength="60" value="{{ form.get('name', '') }}" placeholder="e.g. Corner Coffee Co." required></div>
+  <div class="row2">
+    <div class="field"><label for="category">Category</label>
+      <select id="category" name="category">
+        {% for c in categories %}<option {{ 'selected' if form and form.get('category') == c }}>{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field"><label for="miles">Miles from campus</label><input id="miles" name="miles" type="number" min="0" step="0.1" value="{{ form.get('miles', '1.0') }}" required></div>
+  </div>
+  <div class="field"><label>Pick an icon</label>
+    <div class="emoji-pick">
+      {% for e in emojis %}<label><input type="radio" name="emoji" value="{{ e }}" {{ 'checked' if (form and form.get('emoji') == e) or (not form and loop.first) }}><span>{{ e }}</span></label>{% endfor %}
+    </div>
+  </div>
+  <div class="field"><label>What can you offer student events?</label>
+    <div class="chips">
+      {% for n in needs %}<label class="toggle"><input type="checkbox" name="offers" value="{{ n }}" {{ 'checked' if form and n in form.getlist('offers') }}><span>{{ n }}</span></label>{% endfor %}
+    </div>
+  </div>
+  <div class="row2">
+    <div class="field"><label for="contact">Your name</label><input id="contact" name="contact" maxlength="30" value="{{ form.get('contact', '') }}" placeholder="e.g. Sofia" required></div>
+    <div class="field"><label for="role">Your role</label><input id="role" name="role" maxlength="30" value="{{ form.get('role', '') }}" placeholder="owner"></div>
+  </div>
+  <div class="field"><label for="about">About your business</label><textarea id="about" name="about" maxlength="300" placeholder="One or two sentences students will see on your card.">{{ form.get('about', '') }}</textarea></div>
+  <div class="field">
+    <label class="check"><input type="checkbox" name="targets_students" {{ 'checked' if not form or form.get('targets_students') }}> We want more student customers</label>
+    <label class="check"><input type="checkbox" name="past_sponsor" {{ 'checked' if form and form.get('past_sponsor') }}> We’ve sponsored student events before</label>
+  </div>
+  <button class="btn primary block" type="submit">Create my business</button>
+</form>
+{% endblock %}

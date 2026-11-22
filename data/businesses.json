@@ -1,12 +1,852 @@
 [
-  {"id": 1, "name": "Bean & Leaf Cafe", "category": "Cafe", "miles": 0.6, "offers": ["food & drinks", "gift cards"], "past_sponsor": true, "targets_students": true, "contact": "Priya (owner)", "about": "Neighborhood coffee shop with a study-friendly back room and a loyalty program popular with students."},
-  {"id": 2, "name": "Crimson Slice Pizza", "category": "Restaurant", "miles": 1.1, "offers": ["food & drinks", "discount codes"], "past_sponsor": true, "targets_students": true, "contact": "Marco (manager)", "about": "Late-night pizza place that already runs a student discount on Thursdays."},
-  {"id": 3, "name": "PrintPoint Copy Shop", "category": "Printing", "miles": 1.4, "offers": ["printing", "banners"], "past_sponsor": false, "targets_students": true, "contact": "Dana (owner)", "about": "Same-day printing for posters, flyers and banners."},
-  {"id": 4, "name": "Lotus Thai Kitchen", "category": "Restaurant", "miles": 2.3, "offers": ["food & drinks"], "past_sponsor": false, "targets_students": false, "contact": "Nok (owner)", "about": "Family-run Thai restaurant known for catering trays."},
-  {"id": 5, "name": "Summit Climbing Gym", "category": "Fitness", "miles": 3.0, "offers": ["prizes", "discount codes"], "past_sponsor": true, "targets_students": true, "contact": "Jordan (marketing)", "about": "Bouldering gym that gives away day passes at campus events."},
-  {"id": 6, "name": "Petal & Stem Florist", "category": "Retail", "miles": 1.8, "offers": ["decorations"], "past_sponsor": false, "targets_students": false, "contact": "Elena (owner)", "about": "Florist offering table arrangements for formal events."},
-  {"id": 7, "name": "Riverside Bookshop", "category": "Retail", "miles": 2.0, "offers": ["prizes", "gift cards"], "past_sponsor": true, "targets_students": true, "contact": "Sam (owner)", "about": "Independent bookshop that hosts author nights and student readings."},
-  {"id": 8, "name": "Fuel Smoothie Bar", "category": "Cafe", "miles": 0.9, "offers": ["food & drinks", "discount codes"], "past_sponsor": false, "targets_students": true, "contact": "Aisha (manager)", "about": "Smoothie and acai bar trying to grow its student customer base."},
-  {"id": 9, "name": "Harbor Event Hall", "category": "Venue", "miles": 4.5, "offers": ["venue"], "past_sponsor": true, "targets_students": false, "contact": "Chris (events)", "about": "Event space that rents rooms at a discount to nonprofits and student groups."},
-  {"id": 10, "name": "Glow Nail Studio", "category": "Beauty", "miles": 1.2, "offers": ["prizes", "gift cards"], "past_sponsor": false, "targets_students": true, "contact": "Mei (owner)", "about": "Nail salon offering gift cards for raffles."}
+ {
+  "id": 1,
+  "name": "Bean & Leaf Cafe",
+  "category": "Cafe",
+  "emoji": "☕",
+  "miles": 0.6,
+  "offers": [
+   "food & drinks",
+   "gift cards"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Priya (owner)",
+  "about": "Neighborhood coffee shop with a study-friendly back room and a loyalty program popular with students."
+ },
+ {
+  "id": 2,
+  "name": "Crimson Slice Pizza",
+  "category": "Restaurant",
+  "emoji": "🍕",
+  "miles": 1.1,
+  "offers": [
+   "food & drinks",
+   "discount codes"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Marco (manager)",
+  "about": "Late-night pizza place that already runs a student discount on Thursdays."
+ },
+ {
+  "id": 3,
+  "name": "PrintPoint Copy Shop",
+  "category": "Printing",
+  "emoji": "🖨️",
+  "miles": 1.4,
+  "offers": [
+   "printing",
+   "banners"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Dana (owner)",
+  "about": "Same-day printing for posters, flyers and banners."
+ },
+ {
+  "id": 4,
+  "name": "Lotus Thai Kitchen",
+  "category": "Restaurant",
+  "emoji": "🍜",
+  "miles": 2.3,
+  "offers": [
+   "food & drinks"
+  ],
+  "past_sponsor": false,
+  "targets_students": false,
+  "contact": "Nok (owner)",
+  "about": "Family-run Thai restaurant known for catering trays."
+ },
+ {
+  "id": 5,
+  "name": "Summit Climbing Gym",
+  "category": "Fitness",
+  "emoji": "🧗",
+  "miles": 3.0,
+  "offers": [
+   "prizes",
+   "discount codes"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Jordan (marketing)",
+  "about": "Bouldering gym that gives away day passes at campus events."
+ },
+ {
+  "id": 6,
+  "name": "Petal & Stem Florist",
+  "category": "Florist",
+  "emoji": "💐",
+  "miles": 1.8,
+  "offers": [
+   "decorations"
+  ],
+  "past_sponsor": false,
+  "targets_students": false,
+  "contact": "Elena (owner)",
+  "about": "Florist offering table arrangements for formal events."
+ },
+ {
+  "id": 7,
+  "name": "Riverside Bookshop",
+  "category": "Bookshop",
+  "emoji": "📚",
+  "miles": 2.0,
+  "offers": [
+   "prizes",
+   "gift cards"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Sam (owner)",
+  "about": "Independent bookshop that hosts author nights and student readings."
+ },
+ {
+  "id": 8,
+  "name": "Fuel Smoothie Bar",
+  "category": "Smoothies",
+  "emoji": "🥤",
+  "miles": 0.9,
+  "offers": [
+   "food & drinks",
+   "discount codes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Aisha (manager)",
+  "about": "Smoothie and acai bar trying to grow its student customer base."
+ },
+ {
+  "id": 9,
+  "name": "Harbor Event Hall",
+  "category": "Venue",
+  "emoji": "🏛️",
+  "miles": 4.5,
+  "offers": [
+   "venue"
+  ],
+  "past_sponsor": true,
+  "targets_students": false,
+  "contact": "Chris (events)",
+  "about": "Event space that rents rooms at a discount to nonprofits and student groups."
+ },
+ {
+  "id": 10,
+  "name": "Glow Nail Studio",
+  "category": "Beauty",
+  "emoji": "💅",
+  "miles": 1.2,
+  "offers": [
+   "prizes",
+   "gift cards"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Mei (owner)",
+  "about": "Nail salon offering gift cards for raffles."
+ },
+ {
+  "id": 11,
+  "name": "Golden Crust Bakery",
+  "category": "Bakery",
+  "emoji": "🥐",
+  "miles": 0.8,
+  "offers": [
+   "food & drinks"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Rosa (owner)",
+  "about": "Bakery known for its cardamom buns that donates day-old pastries to campus groups."
+ },
+ {
+  "id": 12,
+  "name": "Spin Cycle Studio",
+  "category": "Fitness",
+  "emoji": "🚴",
+  "miles": 1.6,
+  "offers": [
+   "prizes",
+   "discount codes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Tyler (studio lead)",
+  "about": "Indoor cycling studio with a first-ride-free offer for students."
+ },
+ {
+  "id": 13,
+  "name": "Bytes & Bolts Repair",
+  "category": "Tech",
+  "emoji": "📱",
+  "miles": 1.3,
+  "offers": [
+   "prizes",
+   "discount codes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Kenji (owner)",
+  "about": "Phone and laptop repair shop with a student screen-repair discount."
+ },
+ {
+  "id": 14,
+  "name": "Moonlight Taqueria",
+  "category": "Restaurant",
+  "emoji": "🌮",
+  "miles": 1.0,
+  "offers": [
+   "food & drinks",
+   "discount codes"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Lupe (owner)",
+  "about": "Taco counter that caters club meetings with build-your-own taco bars."
+ },
+ {
+  "id": 15,
+  "name": "Shutter & Frame Studio",
+  "category": "Photography",
+  "emoji": "📸",
+  "miles": 2.1,
+  "offers": [
+   "photography"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Nadia (photographer)",
+  "about": "Portrait studio that shoots headshots and event photos."
+ },
+ {
+  "id": 16,
+  "name": "Groove Records",
+  "category": "Music",
+  "emoji": "🎧",
+  "miles": 1.7,
+  "offers": [
+   "music",
+   "prizes"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Dev (owner)",
+  "about": "Vinyl shop whose staff DJ campus parties."
+ },
+ {
+  "id": 17,
+  "name": "Scoops & Sprinkles",
+  "category": "Ice cream",
+  "emoji": "🍦",
+  "miles": 0.7,
+  "offers": [
+   "food & drinks",
+   "gift cards"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Hannah (manager)",
+  "about": "Ice cream parlor that brings a sundae bar to events."
+ },
+ {
+  "id": 18,
+  "name": "Threadline Custom Tees",
+  "category": "Merch",
+  "emoji": "👕",
+  "miles": 2.4,
+  "offers": [
+   "merch",
+   "printing"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Omar (owner)",
+  "about": "Screen-printing shop for club T-shirts and tote bags."
+ },
+ {
+  "id": 19,
+  "name": "Maple Street Market",
+  "category": "Grocery",
+  "emoji": "🧺",
+  "miles": 1.5,
+  "offers": [
+   "food & drinks",
+   "gift cards"
+  ],
+  "past_sponsor": false,
+  "targets_students": false,
+  "contact": "Grace (store manager)",
+  "about": "Local grocery with a community-giving program for nonprofits."
+ },
+ {
+  "id": 20,
+  "name": "Pixel Arcade Lounge",
+  "category": "Games",
+  "emoji": "🎮",
+  "miles": 2.8,
+  "offers": [
+   "venue",
+   "prizes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Leo (events)",
+  "about": "Arcade bar with a private room for group game nights."
+ },
+ {
+  "id": 21,
+  "name": "Canvas & Co. Art Supply",
+  "category": "Art",
+  "emoji": "🎨",
+  "miles": 1.9,
+  "offers": [
+   "decorations",
+   "prizes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Iris (owner)",
+  "about": "Art supply store that sponsors student art shows."
+ },
+ {
+  "id": 22,
+  "name": "Gearshift Bike Shop",
+  "category": "Bikes",
+  "emoji": "🚲",
+  "miles": 2.2,
+  "offers": [
+   "prizes",
+   "discount codes"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Ben (owner)",
+  "about": "Bike shop that gives free tune-up vouchers as prizes."
+ },
+ {
+  "id": 23,
+  "name": "Sunrise Bagel Co.",
+  "category": "Bakery",
+  "emoji": "🥯",
+  "miles": 0.5,
+  "offers": [
+   "food & drinks"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Eli (owner)",
+  "about": "Bagel shop that delivers breakfast platters for early events."
+ },
+ {
+  "id": 24,
+  "name": "Tea Garden Boba",
+  "category": "Cafe",
+  "emoji": "🧋",
+  "miles": 0.9,
+  "offers": [
+   "food & drinks",
+   "discount codes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Lin (manager)",
+  "about": "Bubble tea shop with a buy-one-get-one student deal."
+ },
+ {
+  "id": 25,
+  "name": "Green Fork Salads",
+  "category": "Restaurant",
+  "emoji": "🥗",
+  "miles": 1.2,
+  "offers": [
+   "food & drinks"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Zoe (manager)",
+  "about": "Salad bar with vegan and gluten-free catering."
+ },
+ {
+  "id": 26,
+  "name": "The Lantern Theater",
+  "category": "Venue",
+  "emoji": "🎭",
+  "miles": 3.6,
+  "offers": [
+   "venue"
+  ],
+  "past_sponsor": true,
+  "targets_students": false,
+  "contact": "Ruth (house manager)",
+  "about": "Small theater that rents its stage for performances and showcases."
+ },
+ {
+  "id": 27,
+  "name": "Balloon Bliss",
+  "category": "Party",
+  "emoji": "🎈",
+  "miles": 2.5,
+  "offers": [
+   "decorations"
+  ],
+  "past_sponsor": false,
+  "targets_students": false,
+  "contact": "Carla (owner)",
+  "about": "Party shop for balloon arches and table decor."
+ },
+ {
+  "id": 28,
+  "name": "Ink & Paper Stationery",
+  "category": "Retail",
+  "emoji": "✏️",
+  "miles": 1.4,
+  "offers": [
+   "prizes",
+   "gift cards"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "June (owner)",
+  "about": "Stationery shop with notebooks and pens students love as prizes."
+ },
+ {
+  "id": 29,
+  "name": "Peak Performance Physio",
+  "category": "Health",
+  "emoji": "🩺",
+  "miles": 3.2,
+  "offers": [
+   "prizes",
+   "discount codes"
+  ],
+  "past_sponsor": false,
+  "targets_students": false,
+  "contact": "Arjun (clinic manager)",
+  "about": "Physical therapy clinic that offers free injury screenings."
+ },
+ {
+  "id": 30,
+  "name": "Spice Route Indian Kitchen",
+  "category": "Restaurant",
+  "emoji": "🍛",
+  "miles": 1.8,
+  "offers": [
+   "food & drinks"
+  ],
+  "past_sponsor": true,
+  "targets_students": false,
+  "contact": "Ravi (owner)",
+  "about": "Indian restaurant that caters cultural events at group rates."
+ },
+ {
+  "id": 31,
+  "name": "Bloom Yoga Collective",
+  "category": "Fitness",
+  "emoji": "🧘",
+  "miles": 1.1,
+  "offers": [
+   "prizes",
+   "venue"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Sage (founder)",
+  "about": "Yoga studio that lends its space for wellness events."
+ },
+ {
+  "id": 32,
+  "name": "Byte Burger",
+  "category": "Restaurant",
+  "emoji": "🍔",
+  "miles": 0.9,
+  "offers": [
+   "food & drinks",
+   "discount codes"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Tony (manager)",
+  "about": "Smash-burger spot open late near campus."
+ },
+ {
+  "id": 33,
+  "name": "Velvet Sound Rentals",
+  "category": "Music",
+  "emoji": "🔊",
+  "miles": 4.0,
+  "offers": [
+   "music"
+  ],
+  "past_sponsor": true,
+  "targets_students": false,
+  "contact": "Marcus (owner)",
+  "about": "Rents speakers, mics and DJ booths for events."
+ },
+ {
+  "id": 34,
+  "name": "Corner Copy & Ship",
+  "category": "Printing",
+  "emoji": "📦",
+  "miles": 2.6,
+  "offers": [
+   "printing"
+  ],
+  "past_sponsor": false,
+  "targets_students": false,
+  "contact": "Pam (manager)",
+  "about": "Print and shipping store with bulk flyer pricing."
+ },
+ {
+  "id": 35,
+  "name": "Sweet Tooth Candy Co.",
+  "category": "Retail",
+  "emoji": "🍬",
+  "miles": 1.3,
+  "offers": [
+   "food & drinks",
+   "prizes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Molly (owner)",
+  "about": "Candy shop that makes custom goodie bags."
+ },
+ {
+  "id": 36,
+  "name": "Atlas Escape Rooms",
+  "category": "Games",
+  "emoji": "🔐",
+  "miles": 3.4,
+  "offers": [
+   "prizes",
+   "discount codes"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Felix (owner)",
+  "about": "Escape room venue that donates team passes for raffles."
+ },
+ {
+  "id": 37,
+  "name": "Luna Gelato",
+  "category": "Ice cream",
+  "emoji": "🍨",
+  "miles": 1.6,
+  "offers": [
+   "food & drinks"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Giulia (owner)",
+  "about": "Gelato shop with a mobile gelato cart for events."
+ },
+ {
+  "id": 38,
+  "name": "Wildflower Event Decor",
+  "category": "Decor",
+  "emoji": "🌸",
+  "miles": 3.1,
+  "offers": [
+   "decorations"
+  ],
+  "past_sponsor": true,
+  "targets_students": false,
+  "contact": "Ana (planner)",
+  "about": "Event decor rentals: string lights, backdrops and centerpieces."
+ },
+ {
+  "id": 39,
+  "name": "Rewind Thrift",
+  "category": "Retail",
+  "emoji": "👗",
+  "miles": 1.0,
+  "offers": [
+   "prizes",
+   "gift cards"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Kai (owner)",
+  "about": "Thrift store popular with students that hosts pop-up markets."
+ },
+ {
+  "id": 40,
+  "name": "Campus Cuts Barbershop",
+  "category": "Beauty",
+  "emoji": "💈",
+  "miles": 0.8,
+  "offers": [
+   "prizes",
+   "discount codes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Andre (owner)",
+  "about": "Barbershop that offers free cuts as raffle prizes."
+ },
+ {
+  "id": 41,
+  "name": "Blue Lagoon Poke",
+  "category": "Restaurant",
+  "emoji": "🍣",
+  "miles": 1.4,
+  "offers": [
+   "food & drinks",
+   "discount codes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Kiko (manager)",
+  "about": "Poke bowl shop with group catering boxes."
+ },
+ {
+  "id": 42,
+  "name": "Hilltop Pharmacy",
+  "category": "Health",
+  "emoji": "💊",
+  "miles": 1.7,
+  "offers": [
+   "gift cards"
+  ],
+  "past_sponsor": false,
+  "targets_students": false,
+  "contact": "Sandra (manager)",
+  "about": "Independent pharmacy that supports campus health fairs."
+ },
+ {
+  "id": 43,
+  "name": "Lens Flare Video",
+  "category": "Photography",
+  "emoji": "🎥",
+  "miles": 3.8,
+  "offers": [
+   "photography"
+  ],
+  "past_sponsor": false,
+  "targets_students": false,
+  "contact": "Jamal (owner)",
+  "about": "Video crew that films recap reels for events."
+ },
+ {
+  "id": 44,
+  "name": "Chalkboard Game Cafe",
+  "category": "Games",
+  "emoji": "🎲",
+  "miles": 2.0,
+  "offers": [
+   "venue",
+   "food & drinks"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Rhea (owner)",
+  "about": "Board game cafe with a back room for club socials."
+ },
+ {
+  "id": 45,
+  "name": "Fresh Press Juicery",
+  "category": "Smoothies",
+  "emoji": "🍊",
+  "miles": 1.9,
+  "offers": [
+   "food & drinks"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Noor (owner)",
+  "about": "Cold-pressed juice bar that hands out samples at wellness events."
+ },
+ {
+  "id": 46,
+  "name": "Stitch Lab Embroidery",
+  "category": "Merch",
+  "emoji": "🧵",
+  "miles": 4.2,
+  "offers": [
+   "merch"
+  ],
+  "past_sponsor": false,
+  "targets_students": false,
+  "contact": "Walt (owner)",
+  "about": "Embroidery shop for hats and club patches."
+ },
+ {
+  "id": 47,
+  "name": "Dumpling House",
+  "category": "Restaurant",
+  "emoji": "🥟",
+  "miles": 2.7,
+  "offers": [
+   "food & drinks"
+  ],
+  "past_sponsor": true,
+  "targets_students": false,
+  "contact": "Mei-Lin (owner)",
+  "about": "Dumpling restaurant known for its Lunar New Year catering."
+ },
+ {
+  "id": 48,
+  "name": "Second Shot Espresso",
+  "category": "Cafe",
+  "emoji": "☕",
+  "miles": 1.3,
+  "offers": [
+   "food & drinks",
+   "gift cards"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Owen (owner)",
+  "about": "Espresso bar near the library that stays open late during finals."
+ },
+ {
+  "id": 49,
+  "name": "Brightside Tutoring",
+  "category": "Education",
+  "emoji": "🎓",
+  "miles": 1.5,
+  "offers": [
+   "prizes",
+   "discount codes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Vera (director)",
+  "about": "Tutoring center that donates free test-prep sessions."
+ },
+ {
+  "id": 50,
+  "name": "Kickoff Sports Store",
+  "category": "Retail",
+  "emoji": "⚽",
+  "miles": 2.9,
+  "offers": [
+   "prizes",
+   "merch"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Luis (manager)",
+  "about": "Sporting goods store that sponsors intramural tournaments."
+ },
+ {
+  "id": 51,
+  "name": "Neon Nights Karaoke",
+  "category": "Music",
+  "emoji": "🎤",
+  "miles": 3.3,
+  "offers": [
+   "venue",
+   "music"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Ivy (manager)",
+  "about": "Karaoke bar with private rooms for club nights."
+ },
+ {
+  "id": 52,
+  "name": "Harvest Table Catering",
+  "category": "Catering",
+  "emoji": "🍽️",
+  "miles": 4.4,
+  "offers": [
+   "food & drinks"
+  ],
+  "past_sponsor": true,
+  "targets_students": false,
+  "contact": "Paul (chef)",
+  "about": "Full-service caterer with nonprofit pricing for large events."
+ },
+ {
+  "id": 53,
+  "name": "Whisker Cat Cafe",
+  "category": "Cafe",
+  "emoji": "🐈",
+  "miles": 2.3,
+  "offers": [
+   "food & drinks",
+   "venue"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Tess (owner)",
+  "about": "Cat cafe that hosts small de-stress events."
+ },
+ {
+  "id": 54,
+  "name": "Banner Bros Signs",
+  "category": "Printing",
+  "emoji": "🪧",
+  "miles": 3.5,
+  "offers": [
+   "banners",
+   "printing"
+  ],
+  "past_sponsor": true,
+  "targets_students": false,
+  "contact": "Rick (owner)",
+  "about": "Sign shop for vinyl banners and stage backdrops."
+ },
+ {
+  "id": 55,
+  "name": "Cloud Nine Donuts",
+  "category": "Bakery",
+  "emoji": "🍩",
+  "miles": 1.0,
+  "offers": [
+   "food & drinks",
+   "discount codes"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Nina (owner)",
+  "about": "Donut shop that sells dozens at cost to campus groups."
+ },
+ {
+  "id": 56,
+  "name": "SnapBox Photo Booth",
+  "category": "Photography",
+  "emoji": "🖼️",
+  "miles": 2.6,
+  "offers": [
+   "photography",
+   "decorations"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Remy (owner)",
+  "about": "Photo booth rentals with custom event frames."
+ },
+ {
+  "id": 57,
+  "name": "Lucky Lanes Bowling",
+  "category": "Games",
+  "emoji": "🎳",
+  "miles": 4.8,
+  "offers": [
+   "venue",
+   "discount codes"
+  ],
+  "past_sponsor": true,
+  "targets_students": true,
+  "contact": "Gus (manager)",
+  "about": "Bowling alley with group rates for club socials."
+ },
+ {
+  "id": 58,
+  "name": "Verde Plant Shop",
+  "category": "Retail",
+  "emoji": "🪴",
+  "miles": 1.6,
+  "offers": [
+   "decorations",
+   "prizes"
+  ],
+  "past_sponsor": false,
+  "targets_students": true,
+  "contact": "Flora (owner)",
+  "about": "Plant shop that gives succulents as event favors."
+ }
 ]

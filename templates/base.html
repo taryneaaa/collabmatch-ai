@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}CollabMatch{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<div class="phone" id="phone">
+  {% block topbar %}
+  <header class="topbar">
+    <a href="{{ url_for('landing') }}"><img class="logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="CollabMatch"></a>
+    <div class="who">
+      {% if me_student %}<span>{{ me_student.club }}</span><span class="avatar">{{ me_student.name[0]|upper }}</span>
+      {% elif me_business %}<span>{{ me_business.name }}</span><span class="avatar biz">{{ me_business.emoji }}</span>{% endif %}
+    </div>
+  </header>
+  {% endblock %}
+
+  {% block body %}<main class="screen">{% block content %}{% endblock %}</main>{% endblock %}
+
+  {% block tabbar %}
+  {% if me_student or me_business %}
+  <nav class="tabbar">
+    <a href="{{ url_for('discover') if me_student else url_for('business_home') }}" class="{{ 'on' if active == 'discover' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="13" height="17" rx="3" transform="rotate(-8 10 12)"/><path d="M12.5 9.5c-.9-1.2-2.9-.9-2.9.8 0 1.3 2.9 3.2 2.9 3.2s2.9-1.9 2.9-3.2c0-1.7-2-2-2.9-.8z" transform="rotate(-8 12 11)"/></svg>Discover</a>
+    <a href="{{ url_for('matches_page') }}" class="{{ 'on' if active == 'matches' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Matches</a>
+    {% if me_student %}
+    <a href="{{ url_for('new_event') }}" class="{{ 'on' if active == 'events' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M12 14v4M10 16h4"/></svg>New event</a>
+    {% endif %}
+    <a href="{{ url_for('signout') }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</a>
+  </nav>
+  {% endif %}
+  {% endblock %}
+
+  <div class="toast" id="toast"></div>
+  {% block overlays %}{% endblock %}
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

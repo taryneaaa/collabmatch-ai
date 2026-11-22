@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% set active = 'discover' %}
+{% block title %}Discover · CollabMatch{% endblock %}
+{% block content %}
+<div class="event-pill">
+  <div class="grow">
+    <div class="label">Pitching for</div>
+    <select id="eventSelect" aria-label="Your event">
+      {% for e in events %}<option value="{{ e.id }}" {{ 'selected' if e.id == event.id }}>{{ e.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <a class="add" href="{{ url_for('new_event') }}" title="New event" aria-label="New event">+</a>
+</div>
+<div class="stats">
+  <div class="stat"><b id="statSent">{{ stats.sent }}</b><span>Pitches sent</span></div>
+  <div class="stat"><b>{{ stats.matches }}</b><span>Matches</span></div>
+  <div class="stat"><b>{{ stats.confirmed }}</b><span>Confirmed</span></div>
+</div>
+<div class="deck" id="deck"></div>
+<div class="deck-actions">
+  <button class="round" id="btnPass" aria-label="Pass"><svg viewBox="0 0 24 24" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="round big" id="btnLike" aria-label="Interested"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.5C11.8 6.2 13.3 5 15.4 5 19 5 21.1 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></button>
+  <button class="round small" id="btnUndo" aria-label="Undo last pass"><svg viewBox="0 0 24 24" fill="none" stroke="#7C5CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+</div>
+<p class="hint">Drag the card, or use ← → on your keyboard</p>
+{% endblock %}
+{% block overlays %}
+<div class="backdrop" id="sheet">
+  <div class="sheet" role="dialog" aria-label="Your pitch">
+    <div class="grab"></div>
+    <div class="to"><span class="avatar biz" id="sheetEmoji"></span><div><h3 id="sheetTitle">Pitch</h3><div class="meta" id="sheetContact" style="font-size:13px;color:var(--ink-soft)"></div></div></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+{% include "_match.html" %}
+{% endblock %}
+{% block scripts %}
+<script>
+CM.studentDeck({
+  eventId: {{ event.id }},
+  club: {{ event.club|tojson }},
+  organizer: {{ event.organizer|tojson }},
+  discoverUrl: {{ url_for('discover')|tojson }}
+});
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% set active = 'events' %}
+{% block title %}New event · CollabMatch{% endblock %}
+{% block content %}
+<h1 class="page-title">Post an event</h1>
+<p class="page-sub">We’ll rank local businesses that can cover what you need.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post">
+  <div class="field"><label for="name">Event name</label><input id="name" name="name" value="{{ form.get('name', '') }}" placeholder="e.g. Culture Night" required></div>
+  <div class="row2">
+    <div class="field"><label for="date">Date</label><input id="date" name="date" value="{{ form.get('date', '') }}" placeholder="Nov 20, 2026" required></div>
+    <div class="field"><label for="attendance">Attendance</label><input id="attendance" name="attendance" type="number" min="1" value="{{ form.get('attendance', 100) }}" required></div>
+  </div>
+  <div class="field"><label>What do you need?</label>
+    <div class="chips">
+      {% for n in needs %}<label class="toggle"><input type="checkbox" name="needs" value="{{ n }}" {{ 'checked' if form and n in form.getlist('needs') }}><span>{{ n }}</span></label>{% endfor %}
+    </div>
+  </div>
+  <div class="field"><label for="perks">What sponsors get</label><input id="perks" name="perks" value="{{ form.get('perks', '') }}" placeholder="e.g. Logo on flyers, shout-out on stage" required></div>
+  <div class="field"><label for="description">Short description</label><textarea id="description" name="description" placeholder="What’s the event about?">{{ form.get('description', '') }}</textarea></div>
+  <button class="btn primary block" type="submit">Post and start swiping</button>
+</form>
+{% endblock %}

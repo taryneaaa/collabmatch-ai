@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set active = 'matches' %}
+{% block title %}Matches · CollabMatch{% endblock %}
+{% block content %}
+<h1 class="page-title">Matches</h1>
+<p class="page-sub">A chat opens only when both sides swipe right.</p>
+{% if rows %}
+<div class="list">
+  {% for r in rows %}
+  <a class="item" href="{{ url_for('chat', event_id=r.event.id, biz_id=r.biz.id) }}">
+    <span class="pair"><span class="avatar">{{ r.event.club|initials }}</span><span class="avatar biz">{{ r.biz.emoji }}</span></span>
+    <span class="txt">
+      <b>{{ r.biz.name if me_student else r.event.club }}</b>
+      <span>{{ r.event.name }} · {{ r.last or 'Say hi 👋' }}</span>
+    </span>
+    {% if r.confirmed %}<span class="chip good">Confirmed</span>{% else %}<span class="chip">New</span>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty" style="position:relative;height:340px">
+  <div class="big-emoji">💜</div><h3>No matches yet</h3>
+  <p>Keep swiping. When a {{ 'business' if me_student else 'club' }} likes you back, the chat shows up here.</p>
+</div>
+{% endif %}
+{% endblock %}

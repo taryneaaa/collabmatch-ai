@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set active = 'matches' %}
+{% block title %}Chat · CollabMatch{% endblock %}
+{% block topbar %}{% endblock %}
+{% block body %}
+<header class="chat-head">
+  <a class="back" href="{{ url_for('matches_page') }}" aria-label="Back">‹</a>
+  <span class="pair" style="display:flex"><span class="avatar">{{ event.club|initials }}</span><span class="avatar biz" style="margin-left:-10px;border:2px solid #fff">{{ biz.emoji }}</span></span>
+  <div class="txt"><b>{{ biz.name if role == 'student' else event.club }}</b><span>{{ event.name }} · {{ event.date }}</span></div>
+</header>
+<div class="thread" id="thread">
+  <div class="sysmsg">You matched 💜</div>
+  {% if pitch %}<div class="bubble pitch"><span class="lbl">{{ event.organizer }}’s pitch</span>{{ pitch.message }}</div>{% endif %}
+  {% for m in messages %}
+  <div class="bubble {{ 'me' if m.sender == role else 'them' }}">{{ m.body }}</div>
+  {% endfor %}
+</div>
+<div class="confirm-bar" id="confirmBar">
+  {% if confirmed %}<span>✅ <b>Confirmed:</b> {{ biz.name }} is sponsoring {{ event.name }}.</span>
+  {% else %}<span>Agreed on the details?</span><button class="btn dark" id="btnConfirm">Confirm sponsorship</button>{% endif %}
+</div>
+<form class="composer" id="composer">
+  <input id="msg" placeholder="Message {{ biz.name if role == 'student' else event.organizer }}…" autocomplete="off" aria-label="Message">
+  <button type="submit" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M3 20.5l18-8.5L3 3.5 3 10l12 2-12 2z"/></svg></button>
+</form>
+{% endblock %}
+{% block tabbar %}{% endblock %}
+{% block scripts %}
+<script>CM.chat({ url: {{ url_for('api_chat', event_id=event.id, biz_id=biz.id)|tojson }}, confirmUrl: {{ url_for('api_confirm', event_id=event.id, biz_id=biz.id)|tojson }}, biz: {{ biz.name|tojson }}, event: {{ event.name|tojson }} });</script>
+{% endblock %}

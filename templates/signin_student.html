@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Sign in · CollabMatch{% endblock %}
+{% block content %}
+<h1 class="page-title">Hi, organizer 👋</h1>
+<p class="page-sub">Tell us who you are. We’ll keep your events and matches together.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post">
+  <div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="e.g. Maya" autocomplete="given-name" required></div>
+  <div class="field"><label for="club">Club or organization</label><input id="club" name="club" placeholder="e.g. International Student Association" required></div>
+  <button class="btn primary block" type="submit">Continue</button>
+</form>
+<p class="page-sub" style="margin-top:18px">Signing in with the same name and club brings back your events.</p>
+{% endblock %}

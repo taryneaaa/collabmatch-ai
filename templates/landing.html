@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block topbar %}{% endblock %}
+{% block body %}
+<main class="landing">
+  <img class="logo" src="{{ url_for('static', filename='img/logo-dark.svg') }}" alt="CollabMatch">
+  <div class="stack-art" aria-hidden="true">
+    <div class="c c1">🎤</div><div class="c c2">🍕</div><div class="c c3">☕</div>
+  </div>
+  <div class="copy">
+    <h1>Find sponsors.<br><em>Swipe. Pitch. Match.</em></h1>
+    <p>Local businesses that want to support your campus events, ranked for you. Swipe right and AI writes the pitch.</p>
+  </div>
+  <div class="actions">
+    <a class="btn primary block" href="{{ url_for('signin_student') }}">I’m planning an event</a>
+    <a class="btn ghost block" href="{{ url_for('signin_business') }}">I’m a local business</a>
+  </div>
+</main>
+{% endblock %}

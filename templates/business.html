@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set active = 'discover' %}
+{% block title %}Events · CollabMatch{% endblock %}
+{% block content %}
+<h1 class="page-title" style="font-size:24px">Student events near you</h1>
+<p class="page-sub" style="margin-bottom:14px">Pitches sent to {{ me_business.name }} show first.</p>
+<div class="deck" id="deck"></div>
+<div class="deck-actions">
+  <button class="round" id="btnPass" aria-label="Pass"><svg viewBox="0 0 24 24" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="round big" id="btnLike" aria-label="Interested"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.5C11.8 6.2 13.3 5 15.4 5 19 5 21.1 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></button>
+</div>
+<p class="hint">Drag the card, or use ← → on your keyboard</p>
+{% endblock %}
+{% block overlays %}{% include "_match.html" %}{% endblock %}
+{% block scripts %}
+<script>CM.businessDeck({ emoji: {{ me_business.emoji|tojson }}, name: {{ me_business.name|tojson }} });</script>
+{% endblock %}
