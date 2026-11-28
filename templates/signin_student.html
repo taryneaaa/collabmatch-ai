@@ -1,13 +1,84 @@
+
 {% extends "base.html" %}
-{% block title %}Sign in · CollabMatch{% endblock %}
-{% block content %}
-<h1 class="page-title">Hi, organizer 👋</h1>
-<p class="page-sub">Tell us who you are. We’ll keep your events and matches together.</p>
-{% if error %}<div class="error">{{ error }}</div>{% endif %}
-<form method="post">
-  <div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="e.g. Maya" autocomplete="given-name" required></div>
-  <div class="field"><label for="club">Club or organization</label><input id="club" name="club" placeholder="e.g. International Student Association" required></div>
-  <button class="btn primary block" type="submit">Continue</button>
-</form>
-<p class="page-sub" style="margin-top:18px">Signing in with the same name and club brings back your events.</p>
+
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block title %}Student sign in · CollabMatch{% endblock %}
+
+{% block body %}
+
+<section class="onboard-auth">
+
+    <a class="onboard-back" href="{{ url_for('landing') }}">
+        ← Back
+    </a>
+
+    <div class="auth-intro">
+
+        <div class="auth-icon" aria-hidden="true">🎓</div>
+
+        <span class="onboard-kicker">
+            STUDENT WORKSPACE
+        </span>
+
+        <h1>Welcome, organizer.</h1>
+
+        <p>Your next sponsor is waiting.</p>
+
+    </div>
+
+    <div class="auth-panel">
+
+        {% if error %}
+        <div class="error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="post">
+
+            <div class="field">
+                <label for="name">Your name</label>
+
+                <input id="name"
+                       name="name"
+                       placeholder="e.g. Maya"
+                       autocomplete="given-name"
+                       value="{{ request.form.get('name', '') }}"
+                       required>
+            </div>
+
+            <div class="field">
+                <label for="club">Club or organization</label>
+
+                <input id="club"
+                       name="club"
+                       placeholder="e.g. Running Club"
+                       value="{{ request.form.get('club', '') }}"
+                       required>
+            </div>
+
+            <button class="btn primary block" type="submit">
+                Find my sponsors →
+            </button>
+
+        </form>
+
+        <p class="auth-note">
+            Use the same name and club to return to your events.
+            Demo sign-in; no password required.
+        </p>
+
+    </div>
+
+    <p class="auth-switch">
+        Representing a business instead?<br>
+
+        <a href="{{ url_for('signin_business') }}">
+            Switch to business →
+        </a>
+    </p>
+
+</section>
+
 {% endblock %}

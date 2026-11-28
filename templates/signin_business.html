@@ -1,17 +1,117 @@
+
 {% extends "base.html" %}
-{% block title %}Business sign in · CollabMatch{% endblock %}
-{% block content %}
-<h1 class="page-title">Which business are you?</h1>
-<p class="page-sub">Pick your business to see pitches from student clubs and browse upcoming events.</p>
-<a class="btn ghost block add-biz" href="{{ url_for('new_business') }}">＋ Not on the list? Add your business</a>
-<div class="field search"><input id="bizSearch" placeholder="Search {{ businesses|length }} businesses…" autocomplete="off"></div>
-<form method="post" class="list" id="bizList">
-  {% for b in businesses %}
-  <button class="item biz-pick" name="business_id" value="{{ b.id }}" data-name="{{ b.name|lower }} {{ b.category|lower }}">
-    <span class="avatar biz">{{ b.emoji }}</span>
-    <span class="txt"><b>{{ b.name }}</b><span>{{ b.category }} · {{ b.miles }} mi from campus</span></span>
-  </button>
-  {% endfor %}
-</form>
+
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 {% endblock %}
-{% block scripts %}<script>CM.bizSearch();</script>{% endblock %}
+
+{% block title %}Business sign in · CollabMatch{% endblock %}
+
+{% block content %}
+
+<section class="onboard-auth business-auth">
+
+    <a class="onboard-back" href="{{ url_for('landing') }}">
+        ← Back
+    </a>
+
+    <div class="auth-intro">
+
+        <div class="auth-icon business-icon" aria-hidden="true">
+            🏪
+        </div>
+
+        <span class="onboard-kicker">
+            BUSINESS WORKSPACE
+        </span>
+
+        <h1>Grow your impact.</h1>
+
+        <p>Connect with your campus community.</p>
+
+    </div>
+
+    <div class="auth-panel">
+
+        <div class="field search">
+
+            <label for="bizSearch">Find your business</label>
+
+            <input id="bizSearch"
+                   placeholder="Search {{ businesses|length }} businesses…"
+                   autocomplete="off">
+
+        </div>
+
+        <p class="auth-note">
+            Select a business to enter its demo workspace.
+        </p>
+
+        <form method="post" class="list" id="bizList">
+
+            {% for b in businesses %}
+
+            <button type="submit"
+                    class="item biz-pick"
+                    name="business_id"
+                    value="{{ b.id }}"
+                    data-name="{{ b.name|lower }} {{ b.category|lower }}">
+
+                <span class="avatar biz">
+                    {{ b.emoji }}
+                </span>
+
+                <span class="txt">
+                    <b>{{ b.name }}</b>
+                    <span>
+                        {{ b.category }} · {{ b.miles }} mi from campus
+                    </span>
+                </span>
+
+                <span class="biz-arrow" aria-hidden="true">
+                    ›
+                </span>
+
+            </button>
+
+            {% endfor %}
+
+        </form>
+
+        <p id="bizEmpty" class="auth-note" hidden>
+            No matching businesses. Try another search.
+        </p>
+
+    </div>
+
+    <a class="btn ghost block register-link"
+       href="{{ url_for('new_business') }}">
+        ＋ Register your business
+    </a>
+
+    <p class="auth-switch">
+        <a href="{{ url_for('signin_student') }}">
+            Switch to student organizer →
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+CM.bizSearch();
+
+const search = document.getElementById('bizSearch');
+
+search.addEventListener('input', () => {
+    document.getElementById('bizEmpty').hidden =
+        Array.from(
+            document.querySelectorAll('#bizList .item')
+        ).some(item => item.style.display !== 'none');
+});
+</script>
+
+{% endblock %}
