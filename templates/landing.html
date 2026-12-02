@@ -1,18 +1,75 @@
+
 {% extends "base.html" %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block title %}Welcome · CollabMatch{% endblock %}
+
 {% block topbar %}{% endblock %}
+
 {% block body %}
-<main class="landing">
-  <img class="logo" src="{{ url_for('static', filename='img/logo-dark.svg') }}" alt="CollabMatch">
-  <div class="stack-art" aria-hidden="true">
-    <div class="c c1">🎤</div><div class="c c2">🍕</div><div class="c c3">☕</div>
-  </div>
-  <div class="copy">
-    <h1>Find sponsors.<br><em>Swipe. Pitch. Match.</em></h1>
-    <p>Local businesses that want to support your campus events, ranked for you. Swipe right and AI writes the pitch.</p>
-  </div>
-  <div class="actions">
-    <a class="btn primary block" href="{{ url_for('signin_student') }}">I’m planning an event</a>
-    <a class="btn ghost block" href="{{ url_for('signin_business') }}">I’m a local business</a>
-  </div>
+
+<main class="onboard welcome">
+
+    <img class="onboard-logo"
+         src="{{ url_for('static', filename='img/logo.svg') }}"
+         alt="CollabMatch">
+
+    <div class="onboard-art" aria-hidden="true">
+
+        <div class="art-card art-student">
+            <span>🎓</span>
+            <b>Campus events</b>
+        </div>
+
+        <div class="art-card art-business">
+            <span>☕</span>
+            <b>Local businesses</b>
+        </div>
+
+        <div class="art-heart">♥</div>
+
+    </div>
+
+    <div class="onboard-intro">
+
+        <span class="onboard-kicker">
+            THE CAMPUS CONNECTION
+        </span>
+
+        <h1>
+            Big ideas.<br>
+            <em>Better together.</em>
+        </h1>
+
+        <p>
+            Connect campus events with local businesses.
+            Discover the right partner, draft a pitch
+            and make a match.
+        </p>
+
+    </div>
+
+    <div class="onboard-actions">
+
+        <a class="btn primary block"
+           href="{{ url_for('signin_student') }}">
+            I’m a student organizer →
+        </a>
+
+        <a class="btn ghost block"
+           href="{{ url_for('signin_business') }}">
+            I’m a local business →
+        </a>
+
+    </div>
+
+    <p class="onboard-footer">
+        Discover · Pitch · Match
+    </p>
+
 </main>
+
 {% endblock %}
